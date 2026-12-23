@@ -1,5 +1,5 @@
-github.com/AlonaBot/AlonaBot v0.6.2-0.20261223000639-8baa643ae37b h1:isJ0AucNR/vu7W11QfAvnV2ecv+8kry34/DcbQFleSs=
-github.com/AlonaBot/AlonaBot v0.6.2-0.20261223000639-8baa643ae37b/go.mod h1:BKpZiJdZM/VtJxTgZST/YC1fW7iIcInFhhA2bB7lcNA=
+github.com/AlonaBot/AlonaBot v0.6.2-0.20261223234750-11ae9a3ad013 h1:g0TwPqzg9deVx1kKgxFVwBJtK4F2e7ALwyqiPoV3nMs=
+github.com/AlonaBot/AlonaBot v0.6.2-0.20261223234750-11ae9a3ad013/go.mod h1:BKpZiJdZM/VtJxTgZST/YC1fW7iIcInFhhA2bB7lcNA=
 github.com/Masterminds/semver/v3 v3.5.0 h1:kQceYJfbupGfZOKZQg0kou0DgAKhzDg2NZPAwZ/2OOE=
 github.com/Masterminds/semver/v3 v3.5.0/go.mod h1:4V+yj/TJE1HU9XfppCwVMZq3I84lprf4nC11bSS5beM=
 github.com/dustin/go-humanize v1.1.0 h1:dbKTrvD0klcbBV/h4AWJdMuZogJACoMlvWIWZ5b2xWg=

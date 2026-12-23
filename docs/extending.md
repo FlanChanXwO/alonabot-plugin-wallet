@@ -69,7 +69,7 @@ p.Command("富豪榜").Description("查看余额最多的用户").Handle(showTop
 ## 新增服务
 
 1. 在 `wallet/wallet.go` 声明请求、响应和 `rpc.JSON` 变量，注释写清失败时的结果。
-2. 在 `internal/service/service.go` 的 `Register` 中登记处理函数，校验来自其他插件的内容。
+2. 在 `internal/service/service.go` 的 `Register` 中用 `.Permission(caller.Any)` 向其他插件开放服务并登记处理函数，校验来自其他插件的内容。
 3. 规则和 SQL 写在 `internal/ledger`。
 4. 在 README 的“在其他插件里使用”补充用法。
 

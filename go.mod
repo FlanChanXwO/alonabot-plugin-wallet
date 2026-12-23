@@ -2,7 +2,7 @@ module github.com/shitianyaa/alonabot-plugin-wallet
 
 go 1.27.1
 
-require github.com/AlonaBot/AlonaBot v0.6.2-0.20261223000639-8baa643ae37b
+require github.com/AlonaBot/AlonaBot v0.6.2-0.20261223234750-11ae9a3ad013
 
 require (
 	github.com/Masterminds/semver/v3 v3.5.0 // indirect

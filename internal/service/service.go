@@ -9,7 +9,7 @@ import (
 	"github.com/AlonaBot/AlonaBot/sdk"
 	"github.com/AlonaBot/AlonaBot/sdk/errcode"
 	"github.com/AlonaBot/AlonaBot/sdk/message"
-	"github.com/AlonaBot/AlonaBot/sdk/rpc"
+	"github.com/AlonaBot/AlonaBot/sdk/permission/caller"
 
 	"github.com/shitianyaa/alonabot-plugin-wallet/internal/ledger"
 	"github.com/shitianyaa/alonabot-plugin-wallet/wallet"
@@ -17,11 +17,11 @@ import (
 
 // Register 登记全部服务。
 func Register(p *sdk.Plugin) {
-	p.RPC(wallet.Balance).Access(rpc.AccessPublic).Handle(balance)
-	p.RPC(wallet.Credit).Access(rpc.AccessPublic).Handle(func(c *sdk.RPCContext, t wallet.Transaction) (wallet.Receipt, error) {
+	p.RPC(wallet.Balance).Permission(caller.Any).Handle(balance)
+	p.RPC(wallet.Credit).Permission(caller.Any).Handle(func(c *sdk.RPCContext, t wallet.Transaction) (wallet.Receipt, error) {
 		return post(c, t, t.Amount)
 	})
-	p.RPC(wallet.Debit).Access(rpc.AccessPublic).Handle(func(c *sdk.RPCContext, t wallet.Transaction) (wallet.Receipt, error) {
+	p.RPC(wallet.Debit).Permission(caller.Any).Handle(func(c *sdk.RPCContext, t wallet.Transaction) (wallet.Receipt, error) {
 		return post(c, t, -t.Amount)
 	})
 }
