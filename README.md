@@ -49,17 +49,16 @@ if !receipt.Applied {
 ```
 
 - 金额是正整数，加款用 `wallet.Credit`，扣款用 `wallet.Debit`。
-- `Key` 由调用方生成，在调用插件内唯一。用同一个 `Key` 重复调用只记一次账，返回当前余额。
+- `Key` 由调用方生成，在调用插件内唯一。用同一个 `Key` 重复调用只记一次账，返回首次记账后的余额。
 - 同一个 `Key` 换了用户、金额或方向时返回 `errcode.AlreadyExists`。
 - 余额不足时 `Applied` 为 `false`，不留下记录，之后可以用同一个 `Key` 再试。
 - 用 `rpc.Discover` 查找 `wallet.BalanceTarget`，可以判断钱包是否已安装并启用。
 
-## 本地开发
+## 参与开发
 
 ```sh
-go test ./...
-alonabot check
-alonabot build
+sh scripts/setup.sh
+sh scripts/dev.sh
 ```
 
-发布时更新 `plugin.yaml` 的版本号和 [更新日志](CHANGELOG.md)，再推送同名标签（如 `v0.1.0`）。`wallet` 包是其他插件引用的公开接口，改动字段前请先确认调用方。
+代码结构、新增功能的步骤和发布方法见[文档](docs/README.md)，提交前请看[参与开发](CONTRIBUTING.md)。

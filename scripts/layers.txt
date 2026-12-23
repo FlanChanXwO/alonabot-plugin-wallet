@@ -1,0 +1,5 @@
+# 每行是“包: 允许引用的内部包”，没有列出的包不受限制。
+wallet:
+internal/ledger:
+internal/command: internal/ledger wallet
+internal/service: internal/ledger wallet

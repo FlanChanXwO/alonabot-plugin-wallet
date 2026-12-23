@@ -21,20 +21,7 @@ jobs:
       - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
         with:
           go-version-file: go.mod
-      - name: 检查格式和依赖
-        shell: bash
-        run: |
-          gofmt -l . | tee "$RUNNER_TEMP/gofmt.txt"
-          test ! -s "$RUNNER_TEMP/gofmt.txt"
-          go mod download
-          go mod verify
-          git diff --exit-code -- go.mod go.sum
-      - name: 静态检查和测试
-        run: |
-          go vet ./...
-          go test -count=1 ./...
-      - name: 检查插件
-        run: |
-          core=$(go list -m -f '{{.Dir}}' github.com/AlonaBot/AlonaBot)
-          go -C "$core" build -o "$RUNNER_TEMP/alonabot" ./cmd/alonabot
-          "$RUNNER_TEMP/alonabot" check .
+      - name: 安装依赖和 CLI
+        run: sh scripts/setup.sh
+      - name: 检查和测试
+        run: sh scripts/check.sh

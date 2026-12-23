@@ -1,5 +1,12 @@
-data/
-bin/
-build/
+# 本地运行数据和构建产物
+/data/
+/bin/
+/build/
+/release-assets/
+
+# scripts/setup.sh 安装的命令行工具
+/.tools/
+
+# 只在本机使用的测试和系统文件
 *_local_test.go
 .DS_Store

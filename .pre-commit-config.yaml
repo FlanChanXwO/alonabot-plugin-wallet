@@ -1,0 +1,17 @@
+# 自愿启用：sh scripts/setup.sh --hooks
+default_install_hook_types: [pre-commit, commit-msg]
+repos:
+  - repo: local
+    hooks:
+      - id: check
+        name: 格式、依赖边界和静态检查
+        entry: sh scripts/check.sh --fast
+        language: system
+        pass_filenames: false
+        files: \.(go|mod|sum|sh|txt)$
+        stages: [pre-commit]
+      - id: commit-title
+        name: 提交标题
+        entry: sh scripts/commit-title.sh
+        language: system
+        stages: [commit-msg]
