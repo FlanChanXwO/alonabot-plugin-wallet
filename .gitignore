@@ -1,0 +1,5 @@
+data/
+bin/
+build/
+*_local_test.go
+.DS_Store

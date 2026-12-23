@@ -1,0 +1,12 @@
+{
+  "currency_name": {
+    "type": "string",
+    "description": "Currency name",
+    "default": "金币"
+  },
+  "initial_balance": {
+    "type": "int",
+    "description": "Initial balance for new accounts",
+    "default": 100
+  }
+}

@@ -1,0 +1,74 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  release:
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: 核对版本并提取更新日志
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(awk '$1 == "version:" {print $2}' plugin.yaml)
+          if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ || "$TAG" != "v$version" ]]; then
+            echo "::error::Tag $TAG 与 plugin.yaml 版本 $version 不匹配，或不是正式版本"
+            exit 1
+          fi
+          awk -v tag="$TAG" '
+            /^## / { selected = ($0 == "## " tag); next }
+            selected { print }
+          ' CHANGELOG.md > "$RUNNER_TEMP/notes.md"
+          if ! grep -q '[^[:space:]]' "$RUNNER_TEMP/notes.md"; then
+            echo "::error::CHANGELOG.md 缺少 $TAG 的更新内容"
+            exit 1
+          fi
+      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e
+        with:
+          go-version-file: go.mod
+      - name: 构建并检查五个平台的安装包
+        shell: bash
+        run: |
+          set -euo pipefail
+          go mod download github.com/AlonaBot/AlonaBot
+          core=$(go list -m -f '{{.Dir}}' github.com/AlonaBot/AlonaBot)
+          go -C "$core" build -o "$RUNNER_TEMP/alonabot" ./cmd/alonabot
+          targets=(linux/amd64 linux/arm64 windows/amd64 darwin/amd64 darwin/arm64)
+          args=()
+          for target in "${targets[@]}"; do
+            args+=(--target "$target")
+          done
+          "$RUNNER_TEMP/alonabot" pack . --out release-assets "${args[@]}"
+          id=$(awk '$1 == "id:" {print $2}' plugin.yaml)
+          for target in "${targets[@]}"; do
+            file="release-assets/$id-${TAG#v}-${target/\//-}.tar.gz"
+            tar -tzf "$file" | grep -Fx plugin.yaml
+          done
+      - name: 上传全部安装包后发布
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$TAG" --verify-tag --draft --title "钱包 $TAG" \
+            --notes-file "$RUNNER_TEMP/notes.md" release-assets/*.tar.gz
+          gh release edit "$TAG" --draft=false --latest

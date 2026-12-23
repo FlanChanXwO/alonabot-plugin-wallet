@@ -1,0 +1,7 @@
+id: alonabot-plugin-wallet
+name: 钱包
+author: Sham1k0
+description: 统一记账的虚拟货币钱包，支持余额、流水、管理员调账，并为其他插件提供入账和扣款接口。
+version: 0.1.0
+source: github.com/shitianyaa/alonabot-plugin-wallet
+role: plugin
