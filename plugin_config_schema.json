@@ -1,12 +1,14 @@
 {
   "currency_name": {
     "type": "string",
-    "description": "Currency name",
+    "description": "货币名称",
+    "hint": "只影响展示，也会出现在其他插件的提示里",
     "default": "金币"
   },
   "initial_balance": {
     "type": "int",
-    "description": "Initial balance for new accounts",
+    "description": "新账户的初始余额",
+    "hint": "修改后只影响新用户",
     "default": 100
   }
 }
